@@ -65,10 +65,10 @@ The display shows the stats of the pool and wallet your miners actually mine on,
 | Pool | Fee | Pool in NerdMiner | ```POOL_API``` | ```POOL_URL``` |
 |---|---|---|---|---|
 | public-pool.io (NerdMiner default) | none below 50 TH/s | ```public-pool.io```, port ```21496``` | ```PoolApi::PublicPool``` | ```https://public-pool.io:40557``` |
-| pool.nerdminers.org | none | ```pool.nerdminers.org```, port ```3333``` | ```PoolApi::Ckpool``` | ```https://pool.nerdminers.org``` |
+| pool.nerdminers.org (one miner only) | none | ```pool.nerdminers.org```, port ```3333``` | ```PoolApi::Ckpool``` | ```https://pool.nerdminers.org``` |
 | solo.ckpool.org | 2% | ```stratum.ckpool.org```, port ```3333``` | ```PoolApi::Ckpool``` | ```https://solo.ckpool.org``` |
 
-All three are solo pools: a block found by your miners pays its reward, less the fee, straight to your address. solo.ckpool.org sets a minimum share difficulty of 10000, which a NerdMiner almost never reaches, so your stats there stay at 0.
+All three are solo pools: a block found by your miners pays its reward, less the fee, straight to your address. pool.nerdminers.org currently takes only one miner per internet connection (public IP address): it silently drops the connections of the other miners on the same network, so they keep retrying and never mine. Use it for a single miner, not a full rig. solo.ckpool.org sets a minimum share difficulty of 10000, which a NerdMiner almost never reaches, so your stats there stay at 0.
 
 For your own public-pool instance, set ```POOL_URL``` to the address of its API, by default ```http://<server>:3334```.
 
@@ -129,6 +129,7 @@ Open the serial monitor (115200 baud) to see what the board does. After each ref
 
 - **The startup animation does not stop:** the board cannot join Wi-Fi. Check ```WIFI_SSID``` and ```WIFI_PASS```, and that the network is 2.4 GHz.
 - **Your stats stay at 0:** ```WALLET_ADDR```, ```POOL_API``` or ```POOL_URL``` do not match what the miners use. ckpool shows no stats for an address before its first shares.
+- **```WORKERS``` shows fewer miners than you run:** the pool counts the miners connected to it, so the others are not mining. pool.nerdminers.org takes only one miner per internet connection, see [Configuration](#configuration).
 - **```Pool stats not updated (HTTP …)```** or **```User stats not updated (HTTP …)```** on the serial monitor: the pool API did not answer, or ```POOL_API``` does not match the pool in ```POOL_URL```. A negative number means no connection; the display keeps the last values.
 - **The time is off by an hour:** check ```TIMEZONE```.
 - **The upload or serial monitor cannot open the port (access denied, port busy):** another program has it open, such as a second serial monitor. Close it, or unplug the board and plug it back in.
