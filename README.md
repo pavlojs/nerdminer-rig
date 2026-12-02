@@ -74,7 +74,7 @@ All four are solo pools: a block found by your miners pays its reward, less the 
 - **pool.solomining.de** takes all the miners of a rig and gives each the low share difficulty it asks for, so your stats show up within minutes.
 - **public-pool.io** has accepted only TLS 1.3 on its API since November 2026. The ESP8266 supports TLS 1.2 at most, so the display shows no stats there. The pool also gives NerdMiners a share difficulty of 1, which one ESP32 reaches about every 3–4 hours.
 - **pool.nerdminers.org** currently takes only one miner per internet connection (public IP address): it silently drops the connections of the other miners on the same network, so they keep retrying and never mine. Use it for a single miner, not a full rig.
-- **solo.ckpool.org** sets a minimum share difficulty of 10000, which a NerdMiner almost never reaches, so your stats there stay at 0.
+- **solo.ckpool.org** starts at a share difficulty of 10000 and goes down to its minimum of 1 when a NerdMiner asks for less, so one ESP32 sends a share about every 3–4 hours and your stats there change only that often.
 
 For your own public-pool instance, set ```POOL_URL``` to the address of its API, by default ```http://<server>:3334```.
 
