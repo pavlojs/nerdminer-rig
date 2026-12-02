@@ -6,7 +6,7 @@ I designed a dedicated PCB to serve as a mining RIG for up to 4 ESP boards runni
 
 This project assumes some familiarity with VS Code and PlatformIO (or the Arduino IDE) and basic electronics, and is designed to help save space for your miners (more performance, less bulk).
 
-The ESP8266 reads the statistics from the public API of the pool your miners use: [public-pool.io](https://web.public-pool.io/) (the NerdMiner default) or your own [public-pool](https://github.com/benjamin-wilson/public-pool) instance, and ckpool pools such as the official NerdMiner pool [pool.nerdminers.org](https://pool.nerdminers.org/) or [solo.ckpool.org](https://solo.ckpool.org/). You can omit the OLED display and ESP8266 entirely and use the “bare” PCB as a rig. On the other hand, you can stack multiple PCBs together, using the 5V and GND pins, to save even more space.
+The ESP8266 reads the statistics from the public API of the pool your miners use: public-pool pools such as [pool.solomining.de](https://pool.solomining.de/) or your own [public-pool](https://github.com/benjamin-wilson/public-pool) instance, and ckpool pools such as the official NerdMiner pool [pool.nerdminers.org](https://pool.nerdminers.org/) or [solo.ckpool.org](https://solo.ckpool.org/). You can omit the OLED display and ESP8266 entirely and use the “bare” PCB as a rig. On the other hand, you can stack multiple PCBs together, using the 5V and GND pins, to save even more space.
 
 ## Requirements
 
@@ -64,11 +64,16 @@ The display shows the stats of the pool and wallet your miners actually mine on,
 
 | Pool | Fee | Pool in NerdMiner | ```POOL_API``` | ```POOL_URL``` |
 |---|---|---|---|---|
+| pool.solomining.de (recommended) | none | ```pool.solomining.de```, port ```3333``` | ```PoolApi::PublicPool``` | ```https://pool.solomining.de``` |
 | public-pool.io (NerdMiner default) | none below 50 TH/s | ```public-pool.io```, port ```21496``` | ```PoolApi::PublicPool``` | ```https://public-pool.io:40557``` |
 | pool.nerdminers.org (one miner only) | none | ```pool.nerdminers.org```, port ```3333``` | ```PoolApi::Ckpool``` | ```https://pool.nerdminers.org``` |
 | solo.ckpool.org | 2% | ```stratum.ckpool.org```, port ```3333``` | ```PoolApi::Ckpool``` | ```https://solo.ckpool.org``` |
 
-All three are solo pools: a block found by your miners pays its reward, less the fee, straight to your address. pool.nerdminers.org currently takes only one miner per internet connection (public IP address): it silently drops the connections of the other miners on the same network, so they keep retrying and never mine. Use it for a single miner, not a full rig. solo.ckpool.org sets a minimum share difficulty of 10000, which a NerdMiner almost never reaches, so your stats there stay at 0.
+All four are solo pools: a block found by your miners pays its reward, less the fee, straight to your address. What sets them apart for a rig:
+
+- **pool.solomining.de** takes all the miners of a rig and gives each the low share difficulty it asks for, so your stats show up within minutes.
+- **pool.nerdminers.org** currently takes only one miner per internet connection (public IP address): it silently drops the connections of the other miners on the same network, so they keep retrying and never mine. Use it for a single miner, not a full rig.
+- **solo.ckpool.org** sets a minimum share difficulty of 10000, which a NerdMiner almost never reaches, so your stats there stay at 0.
 
 For your own public-pool instance, set ```POOL_URL``` to the address of its API, by default ```http://<server>:3334```.
 
